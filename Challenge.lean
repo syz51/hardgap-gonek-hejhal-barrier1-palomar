@@ -173,10 +173,11 @@ Assuming `RiemannHypothesis`:
 `(1 / log ω) ∑_{X / ω < n ≤ X} μ(n) μ(n + r) / n` has absolute value at most `ε` for all
 sufficiently large `ω` and `X ≥ X₀(ω)` (a self-contained RH-conditional Lean formalization of
 Tao 2016, Corollary 1.5).
-(ii) For every `c₀ ≥ 1`, the Haar-averaged Fejér-smoothed dyadic Möbius shell energy over
-`T₀ ∈ [X / ω, X]` is at least `1 / 9`, and consequently every logarithmic window `[X / ω, X]`
-contains a scale `T₀` with smooth shell energy at least `1 / 10` and unweighted shell energy at
-least `1 / 20`. -/
+(ii) For every fixed `c₀ ≥ 1`, there exists `ω₀ = ω₀(c₀) ≥ 4` such that for all `ω ≥ ω₀`,
+there exists `X₀ = X₀(c₀, ω) ≥ 16` such that for all `X ≥ X₀`, the Haar-averaged Fejér-smoothed
+dyadic Möbius shell energy over `T₀ ∈ [X / ω, X]` is at least `1 / 9`, and consequently every
+such sufficiently large logarithmic window `[X / ω, X]` contains a scale `T₀` with smooth shell
+energy at least `1 / 10` and unweighted shell energy at least `1 / 20`. -/
 theorem thm_rh_log_chowla_and_mobius_shell_floor (hRH : RiemannHypothesis) :
     let shellPoly : ℝ → ℝ → ℝ → ℂ := fun X₁ X₂ t =>
       ∑ n ∈ Finset.Ioc ⌊X₁⌋₊ ⌊X₂⌋₊,
@@ -210,7 +211,8 @@ theorem thm_rh_log_chowla_and_mobius_shell_floor (hRH : RiemannHypothesis) :
   sorry
 
 /-- **Theorem 4 (RH-Only Explicit Sub-Horizon `L¹([0, 1])` Dyadic Pair-Correlation Discrepancy Ceiling — Paper Theorem 1.5(1)):**
-There exists an effective threshold `T_RS2 > exp(exp 1)` such that, assuming `RiemannHypothesis`,
+There exists a threshold `T_RS2 > exp(exp 1)` (the compared declaration verifies existence of
+such a threshold without exporting an explicit numeric value) such that, assuming `RiemannHypothesis`,
 for every `T₀ ≥ T_RS2`, the dyadic pair-correlation density minus its archimedean spike
 `F_{Y,dyad}(T₀, α) = (2π / (T₀ log X)) ∑_{T₀ < γ₁, γ₂ ≤ 2 T₀} m₁ m₂ cos((γ₁ - γ₂) log(X^α)) · 4 / (4 + (γ₁ - γ₂)²) - X^{-2α} log X`
 (with `X = T₀ / π`) obeys `∫₀¹ |F_{Y,dyad}(T₀, α) - α| dα ≤ 16.5 / log T₀`. -/

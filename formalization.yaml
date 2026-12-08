@@ -33,14 +33,16 @@ project:
     shell energy floor (Paper Theorem 1.10): under RH alone, formalizes Tao's (2016,
     Corollary 1.5) logarithmic two-point Möbius correlation cancellation
     |(1/log ω) ∑_{X/ω < n ≤ X} μ(n) μ(n + r)/n| ≤ ε for every fixed shift r ≥ 1, and proves
-    for every c₀ ≥ 1 that the Haar-averaged Fejér-smoothed dyadic Möbius shell energy over
-    [X/ω, X] is at least 1/9, yielding a scale T₀ ∈ [X/ω, X] with smooth shell energy ≥ 1/10
-    and unweighted shell energy (1/T₀) ∫_{T₀}^{2 T₀} |∑_{X₁ < n ≤ 2 X₁} μ(n) n^{-1/2 - it}|² dt
-    ≥ 1/20 (where X₁ = c₀ T₀ / (2π)); and
+    for each fixed c₀ ≥ 1 that there exists ω₀ = ω₀(c₀) ≥ 4 such that for all ω ≥ ω₀ there
+    exists X₀ = X₀(c₀, ω) ≥ 16 such that for all X ≥ X₀, the Haar-averaged Fejér-smoothed
+    dyadic Möbius shell energy over the sufficiently large logarithmic window [X/ω, X] is at
+    least 1/9, yielding a scale T₀ ∈ [X/ω, X] with smooth shell energy ≥ 1/10 and unweighted
+    shell energy (1/T₀) ∫_{T₀}^{2 T₀} |∑_{X₁ < n ≤ 2 X₁} μ(n) n^{-1/2 - it}|² dt ≥ 1/20
+    (where X₁ = c₀ T₀ / (2π)); and
     (4) RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling
-    (Paper Theorem 1.5(1)): proves under RH alone that for all T₀ ≥ T_RS2 > exp(exp 1), the
-    dyadic pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π satisfies
-    ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+    (Paper Theorem 1.5(1)): proves under RH alone that there exists a threshold
+    T_RS2 > exp(exp 1) such that for all T₀ ≥ T_RS2, the dyadic pair-correlation density
+    F_{Y,dyad}(T₀, α) at X = T₀/π satisfies ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
     This repository packages the Lean v4.36.0 module-system formalization of these four
     pure-Mathlib flagship theorems from the companion Zenodo preprint
     (Concept DOI: doi:10.5281/zenodo.24965521, Version DOI: doi:10.5281/zenodo.24965522;
@@ -92,11 +94,13 @@ sources:
       weight-unitarity threshold λ_unit = 2 log φ to establish the conjectured Gonek–Hejhal
       orders for all k > 0. Declaration 3(i) is a self-contained RH-conditional Lean
       formalization of Tao (2016, Corollary 1.5), which Tao proved unconditionally; Declaration
-      3(ii) deduces a zero-exceptional-set dyadic Möbius shell energy floor (≥ 1/10 smooth,
-      ≥ 1/20 unweighted) via exact Haar factorization. Declaration 4 gives an explicit
-      RH-conditional O(1/log T₀) L¹([0, 1]) ceiling (constant 16.5 using the formalized
-      Montgomery–Vaughan diagonal constant 13) for the dyadic pair-correlation density studied
-      unconditionally in Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2024). No prior
+      3(ii) deduces a dyadic Möbius shell energy floor (Haar average ≥ 1/9, pointwise
+      ≥ 1/10 smooth and ≥ 1/20 unweighted) on all sufficiently large logarithmic windows
+      [X/ω, X] (with ω ≥ ω₀(c₀) ≥ 4 and X ≥ X₀(c₀, ω) ≥ 16 for each fixed c₀ ≥ 1) via exact
+      Haar factorization. Declaration 4 gives an explicit RH-conditional O(1/log T₀) L¹([0, 1])
+      ceiling (constant 16.5 using the formalized Montgomery–Vaughan diagonal constant 13, for
+      all T₀ above an existential threshold T_RS2 > exp(exp 1)) for the dyadic pair-correlation
+      density studied unconditionally in Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2024). No prior
       published work in these searches contained the golden-ratio weight-unitarity identity
       e^{Au} w_{A + 2 log φ}(u) ≤ 1, the geometry-free subharmonic-disk uniform boundary-energy
       cap down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)), or the explicit Haar-factorized
@@ -227,7 +231,10 @@ sources:
     relationship: "background"
     note: >-
       Foundational source introducing the pair-correlation function F(α) and its sub-horizon
-      asymptotic F(α) = |α| + o(1) for |α| ≤ 1 under RH.
+      asymptotic F(α) = (1 + o(1)) T^{-2|α|} log T + |α| + o(1) uniformly for |α| ≤ 1 under
+      RH (equivalently F(α) = |α| + o(1) for fixed 0 < |α| ≤ 1, while at α = 0 the archimedean
+      spike is of order log T — which is why Declaration 4 subtracts the archimedean spike
+      X^{-2α} log X before taking the L¹([0, 1]) norm).
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -262,10 +269,12 @@ status:
     M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)) under RH and δ_gap-hard-gap (Paper Theorem
     1.9(1,3)); (3) the RH-conditional formalization of Tao (2016, Corollary 1.5) logarithmic
     two-point Chowla cancellation for μ together with the Haar-averaged (≥ 1/9) and
-    zero-exceptional-set pointwise (≥ 1/10 smooth, ≥ 1/20 unweighted) dyadic Möbius shell
-    energy floors under RH (Paper Theorem 1.10); and (4) the RH-only explicit sub-horizon
-    L¹([0, 1]) dyadic pair-correlation discrepancy ceiling ≤ 16.5 / log T₀ (Paper Theorem
-    1.5(1)). Not advertised in Challenge.lean here (retained in the immutable v1.0.0
+    pointwise (≥ 1/10 smooth, ≥ 1/20 unweighted) dyadic Möbius shell energy floors on all
+    sufficiently large logarithmic windows [X/ω, X] (for each fixed c₀ ≥ 1, with
+    ω ≥ ω₀(c₀) ≥ 4 and X ≥ X₀(c₀, ω) ≥ 16) under RH (Paper Theorem 1.10); and (4) the
+    RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling
+    ≤ 16.5 / log T₀ for all T₀ above an existential threshold T_RS2 > exp(exp 1) (Paper
+    Theorem 1.5(1)). Not advertised in Challenge.lean here (retained in the immutable v1.0.0
     companion repository syz51/hardgap-gonek-hejhal-barrier1): the companion paper's
     block-phase spectral operator theory (Theorem 1.7 and Proposition 3.2), the unified
     block-phase bridge contradiction (Theorem 1.11, which uses the model-realization
@@ -352,9 +361,16 @@ review:
     con-ron (--verified) on Challenge.lean and Solution.lean;
     (b) separately, this repository's GitHub Actions workflow (.github/workflows/ci.yml)
     runs Lean con-leche (--verified on exported Solution.ndjson), leanchecker,
-    leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the submitted commit;
-    those supplementary checkers are documented via this repository's public GitHub Actions
-    CI rather than by Palomar's pinned mechanical report.
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the submitted commit.
+    On commit 3f812c204252de95302972c94601602a50639ae2 — whose Lean theorem statements,
+    proofs, comparator.json, lakefile.toml, and lake-manifest.json are identical to the
+    current docstring/metadata revision — all four CI jobs (including con-leche and
+    lean4lean) passed with zero warnings and zero annotations in GitHub Actions run
+    https://github.com/syz51/hardgap-gonek-hejhal-barrier1-palomar/actions/runs/48098977896.
+    The current revision edits only docstrings in Challenge.lean plus formalization.yaml
+    and README.md and re-runs .github/workflows/ci.yml on GitHub Actions; those
+    supplementary checkers are documented via this repository's public GitHub Actions CI
+    rather than by Palomar's pinned mechanical report.
 
 alignment:
   namespace: "HardGapBarrier1.Headline"
@@ -392,18 +408,21 @@ alignment:
       note: >-
         Under RH alone, proves Tao's logarithmic two-point Chowla cancellation
         |(1/log ω) ∑_{X/ω < n ≤ X} μ(n) μ(n + r)/n| ≤ ε for every fixed shift r ≥ 1
-        (formalized end-to-end from Mathlib under RH), and deduces for every c₀ ≥ 1 the
-        Haar-averaged smooth dyadic Möbius shell energy floor ≥ 1/9 over [X/ω, X] together
-        with a zero-exceptional-set scale T₀ ∈ [X/ω, X] achieving smooth shell energy ≥ 1/10
-        and unweighted shell energy ≥ 1/20.
+        (formalized end-to-end from Mathlib under RH, for ω ≥ ω₀(r, ε) ≥ 4 and
+        X ≥ X₀(r, ε, ω) ≥ 16 ω), and deduces for each fixed c₀ ≥ 1 that there exists
+        ω₀ = ω₀(c₀) ≥ 4 such that for all ω ≥ ω₀ there exists X₀ = X₀(c₀, ω) ≥ 16 such that
+        for all X ≥ X₀, the Haar-averaged smooth dyadic Möbius shell energy over [X/ω, X] is
+        at least 1/9 and there exists a scale T₀ ∈ [X/ω, X] achieving smooth shell energy
+        ≥ 1/10 and unweighted shell energy ≥ 1/20.
     - source: "Sun (2026), Theorem 1.5(1) (RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling)"
       lean: "HardGapBarrier1.Headline.thm_rh_subhorizon_pair_correlation_l1"
       module: "Solution"
       status: "proved"
       note: >-
-        Under RH alone, proves that there exists T_RS2 > exp(exp 1) such that for all
-        T₀ ≥ T_RS2, the dyadic pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π
-        obeys ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+        Under RH alone, proves that there exists a threshold T_RS2 > exp(exp 1) (verifying
+        existence without asserting an explicit numeric formula for T_RS2 in the statement)
+        such that for all T₀ ≥ T_RS2, the dyadic pair-correlation density F_{Y,dyad}(T₀, α)
+        at X = T₀/π obeys ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
 
 acknowledgements: >-
   Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
