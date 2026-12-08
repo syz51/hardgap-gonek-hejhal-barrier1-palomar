@@ -1,0 +1,413 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hard-Gap Gonek–Hejhal Negative Moments, Subharmonic-Disk Bounds, Möbius Shell Floor, and Sub-Horizon Pair Correlation"
+  description: >-
+    End-to-end Lean 4 / Mathlib formalization of four flagship analytic number theory theorems
+    on the Riemann zeta-function ζ(s), its derivative ζ'(ρ) at nontrivial zeros, and the
+    Möbius function μ(n), stated directly in canonical Mathlib primitives with zero custom
+    definitions and zero model-realization predicates in Challenge.lean:
+    (1) Golden-ratio weight-unitarity and sharp hard-gap Gonek–Hejhal negative moments
+    (Paper Theorem 1.8): proves that the Carneiro–Chandee shifted prime-sum weight w_λ(u)
+    has exact right derivative w'_λ(0⁺) = log(e⁻λ / (1 − e⁻λ)²) vanishing at λ_unit = 2 log φ
+    (φ = (1 + √5)/2), identifies the critical gap density δ_crit = 1/√5 where the
+    unconstrained minimizer log((1 + δ_gap)/(1 − δ_gap)) crosses 2 log φ, establishes the
+    closed-form slope C₂(2 log φ; δ_gap) = (log φ)/δ_gap and global weight-unitarity
+    e^{Au} w_{A + 2 log φ}(u) ≤ 1 for all A ≥ 0 and u ∈ (0, 1], and deduces under the
+    Riemann Hypothesis (RH) and a uniform simple-zero δ_gap-hard-gap spacing lower bound on
+    [T₀/2, 3 T₀] (for any fixed δ_gap ∈ (0, 1/2]) the sharp continuous shifted negative-moment
+    bound (1/T₀) ∫_{T₀}^{2 T₀} |ζ(1/2 + α + it)|^{-2k} dt ≤ C_k min(log T₀, 1/α)^{k²} for all
+    k > 0 (for T₀ ≥ exp(exp 2) + 1 and c/log T₀ ≤ α ≤ 1/2, and with a uniform constant C_unif
+    over k ∈ [1, 2]) together with the sharp discrete Gonek–Hejhal moment bound
+    ∑_{T₀ < γ ≤ 2 T₀} |ζ'(ρ)|^{-2k} ≤ C_k T₀ (log T₀)^{(k − 1)²} for all k > 0 and T₀ ≥ T_J;
+    (2) Geometry-free subharmonic-disk adversarial-boundary inequality and uniform
+    sub-polynomial cap (Paper Theorem 1.9): under RH and δ_gap-hard-gap on [T₀/2, 3 T₀],
+    proves (1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2} ≤ C_disk max(1/α², 2/(α Δ_M)) for every
+    Δ_M-separated finite set B in the quarter-gap safe set E_gap(δ_gap, T₀) ⊆ [T₀, 2 T₀]
+    (T₀ ≥ T_disk, Δ_M > 0, 1/log T₀ ≤ α ≤ 1/2), and proves that the integrated boundary energy
+    ∫_{1/log T₀}^{1/2} ((1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2})^{1/2} dα is strictly below ε
+    for all T₀ ≥ T_ε and all (M/log T₀)-separated finite sets B ⊆ E_gap(δ_gap, T₀) uniformly
+    down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀));
+    (3) RH-only logarithmic two-point Chowla cancellation and zero-exceptional-set Möbius
+    shell energy floor (Paper Theorem 1.10): under RH alone, formalizes Tao's (2016,
+    Corollary 1.5) logarithmic two-point Möbius correlation cancellation
+    |(1/log ω) ∑_{X/ω < n ≤ X} μ(n) μ(n + r)/n| ≤ ε for every fixed shift r ≥ 1, and proves
+    for every c₀ ≥ 1 that the Haar-averaged Fejér-smoothed dyadic Möbius shell energy over
+    [X/ω, X] is at least 1/9, yielding a scale T₀ ∈ [X/ω, X] with smooth shell energy ≥ 1/10
+    and unweighted shell energy (1/T₀) ∫_{T₀}^{2 T₀} |∑_{X₁ < n ≤ 2 X₁} μ(n) n^{-1/2 - it}|² dt
+    ≥ 1/20 (where X₁ = c₀ T₀ / (2π)); and
+    (4) RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling
+    (Paper Theorem 1.5(1)): proves under RH alone that for all T₀ ≥ T_RS2 > exp(exp 1), the
+    dyadic pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π satisfies
+    ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+    This repository packages the Lean v4.36.0 module-system formalization of these four
+    pure-Mathlib flagship theorems from the companion Zenodo preprint
+    (Concept DOI: doi:10.5281/zenodo.24965521, Version DOI: doi:10.5281/zenodo.24965522;
+    full 32-theorem v1.0.0 repository linked in related_formalizations).
+  authors:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M06", "11M26", "11N37", "11K38"]
+
+sources:
+  - title: "Hard-Gap Gonek–Hejhal Negative Moments and RH-Only Closure of Uncorrelated Block-Phase Pair-Correlation Models"
+    authors:
+      - name: "Yizhe Sun"
+        orcid: "0009-0005-6505-5461"
+    id: "doi:10.5281/zenodo.24965521"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24965521 (v1.0.0 Version DOI: https://doi.org/10.5281/zenodo.24965522)"
+    relationship: "formalizes"
+    note: >-
+      Companion Zenodo preprint (v1.0.0, 8 December 2026 UTC) by the same author, developed
+      jointly with the Lean 4 formalization (manuscript PDF/LaTeX licensed CC-BY-4.0;
+      accompanying code archive licensed MIT). The four compared declarations in
+      Challenge.lean formalize the zero-custom-definition, pure-Mathlib flagship analytic
+      theorems of this preprint (Theorems 1.8, 1.9(1,3), 1.10, and 1.5(1)). Literature search
+      and prior-work positioning (8 December 2026 UTC): we reviewed Gonek (1989), Hejhal
+      (1989), Hughes–Keating–O'Connell (2000), Carneiro–Chandee (2011), Harper (2013),
+      Montgomery (1973), Montgomery–Vaughan (1974), Tao (2016), Baluyot–Goldston–Suriajaya–
+      Turnage-Butterbaugh (2024, arXiv:2306.04799v1), Bui–Florea–Milinovich (2024,
+      arXiv:2310.03949v1), and Bui–Florea–Heycock (2026, arXiv:2610.27591v1), and ran live
+      arXiv API queries on 8 December 2026 UTC (`all:"Gonek" AND all:"Hejhal" AND
+      all:"negative moments"`, `all:"Carneiro" AND all:"Chandee" AND all:"golden ratio"`,
+      `all:"pair correlation" AND all:"L1" AND all:"Riemann zeta"`, and `all:"logarithmic"
+      AND all:"Chowla" AND all:"Mobius" AND all:"shell"`). Prior published conditional upper
+      bounds on negative moments under RH without a uniform hard-gap hypothesis (Bui–Florea–
+      Milinovich 2024 and Bui–Florea–Heycock 2026) restrict the range of k or incur larger
+      exponents because of potential close zero pairs (consistent with the Hughes–Keating–
+      O'Connell k = 3/2 phase transition); Declaration 1 assumes the stronger uniform
+      simple-zero δ_gap-hard-gap hypothesis (conjecturally false for true GUE zeros, satisfied
+      by Alternative-Hypothesis-type spacing models) together with the golden-ratio
+      weight-unitarity threshold λ_unit = 2 log φ to establish the conjectured Gonek–Hejhal
+      orders for all k > 0. Declaration 3(i) is a self-contained RH-conditional Lean
+      formalization of Tao (2016, Corollary 1.5), which Tao proved unconditionally; Declaration
+      3(ii) deduces a zero-exceptional-set dyadic Möbius shell energy floor (≥ 1/10 smooth,
+      ≥ 1/20 unweighted) via exact Haar factorization. Declaration 4 gives an explicit
+      RH-conditional O(1/log T₀) L¹([0, 1]) ceiling (constant 16.5 using the formalized
+      Montgomery–Vaughan diagonal constant 13) for the dyadic pair-correlation density studied
+      unconditionally in Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2024). No prior
+      published work in these searches contained the golden-ratio weight-unitarity identity
+      e^{Au} w_{A + 2 log φ}(u) ≤ 1, the geometry-free subharmonic-disk uniform boundary-energy
+      cap down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)), or the explicit Haar-factorized
+      Möbius shell energy floor; priority relative to unpublished or forthcoming work is
+      unknown.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "The logarithmically averaged Chowla and Elliott conjectures for two-point correlations"
+    authors:
+      - "Terence Tao"
+    id: "doi:10.1017/fmp.2016.6"
+    type: "paper"
+    location: "Forum of Mathematics, Pi 4 (2016), e8; https://arxiv.org/abs/1509.05422v4"
+    relationship: "adapts"
+    note: >-
+      Primary source establishing the unconditional logarithmically averaged two-point Chowla
+      conjecture for the Möbius function (Corollary 1.5). Declaration 3(i) in Challenge.lean
+      adapts Tao's entropy-decrement method under the additional hypothesis RiemannHypothesis
+      to provide a self-contained Mathlib proof without axiomatizing Tao (2016), which then
+      feeds into the Haar-averaged and pointwise Möbius shell energy floors of Declaration
+      3(ii).
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Small values of the Riemann zeta-function near the critical line"
+    authors:
+      - "Hung M. Bui"
+      - "Alexandra Florea"
+      - "André Heycock"
+    id: "arXiv:2610.27591v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.27591v1"
+    relationship: "background"
+    note: >-
+      Background source studying shifted negative moments of ζ(1/2 + α + it) under RH via
+      Carneiro–Chandee shifted prime-sum majorants (Lemma 2.1). Declaration 1 builds on this
+      prime-sum framework by identifying the exact golden-ratio weight-unitarity threshold
+      λ_unit = 2 log φ and assuming uniform δ_gap-hard-gap to obtain sharp Gonek–Hejhal upper
+      bounds for all k > 0.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Negative discrete moments of the derivative of the Riemann zeta-function"
+    authors:
+      - "Hung M. Bui"
+      - "Alexandra Florea"
+      - "Micah B. Milinovich"
+    id: "doi:10.1112/blms.13092"
+    type: "paper"
+    location: "Bulletin of the London Mathematical Society 56 (2024), no. 8, 2680–2703; https://arxiv.org/abs/2310.03949v1"
+    relationship: "background"
+    note: >-
+      Background source proving RH-conditional upper bounds for discrete negative moments
+      J_{-k}(T) of ζ'(ρ) using shifted Dirichlet-polynomial zero sums and the Landau–Gonek
+      explicit formula.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An unconditional Montgomery theorem for pair correlation of zeros of the Riemann zeta-function"
+    authors:
+      - "Siegfred Alan C. Baluyot"
+      - "Daniel Alan Goldston"
+      - "Ade Irma Suriajaya"
+      - "Caroline L. Turnage-Butterbaugh"
+    id: "doi:10.4064/aa230612-20-3"
+    type: "paper"
+    location: "Acta Arithmetica 214 (2024), 357–376; https://arxiv.org/abs/2306.04799v1"
+    relationship: "background"
+    note: >-
+      Background source formulating the dyadic pair-correlation function and proving an
+      unconditional Montgomery pair-correlation asymptotic without RH. Declaration 4 proves
+      an explicit RH-conditional L¹([0, 1]) discrepancy ceiling ≤ 16.5 / log T₀ for the
+      dyadic pair-correlation density.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Bounding ζ(s) in the critical strip"
+    authors:
+      - "Emanuel Carneiro"
+      - "Vorrapan Chandee"
+    id: "doi:10.1016/j.jnt.2010.08.002"
+    type: "paper"
+    location: "Journal of Number Theory 131 (2011), no. 3, 363–384; https://arxiv.org/abs/1008.4970v1"
+    relationship: "background"
+    note: >-
+      Background source introducing the Beurling–Selberg extremal majorants and prime-sum
+      weight w_λ(u) analyzed in Declaration 1.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sharp conditional bounds for moments of the Riemann zeta function"
+    authors:
+      - "Adam J. Harper"
+    id: "arXiv:1305.4618v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/1305.4618v1"
+    relationship: "background"
+    note: >-
+      Background source introducing the multi-scale good/bad set decomposition and truncated
+      exponential Dirichlet-polynomial moment method adapted in the proof of Declaration 1.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Negative Moments of the Riemann Zeta-Function"
+    authors:
+      - "Steven M. Gonek"
+    id: "doi:10.1112/s0025579300013589"
+    type: "paper"
+    location: "Mathematika 36 (1989), no. 1, 71–88"
+    relationship: "background"
+    note: >-
+      Original source formulating the discrete negative-moment conjecture
+      J_{-k}(T) ≍ T (log T)^{(k − 1)²}.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the Distribution of log|ζ'(1/2 + it)|"
+    authors:
+      - "Dennis A. Hejhal"
+    id: "doi:10.1016/b978-0-12-067570-8.50027-5"
+    type: "paper"
+    location: "Number Theory, Trace Formulas and Discrete Groups, Academic Press (1989), 343–370"
+    relationship: "background"
+    note: >-
+      Original source independently formulating the discrete negative-moment conjecture for
+      ζ'(ρ).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The pair correlation of zeros of the zeta function"
+    authors:
+      - "Hugh L. Montgomery"
+    id: "doi:10.1090/pspum/024/9944"
+    type: "paper"
+    location: "Analytic Number Theory, Proc. Sympos. Pure Math. 24, Amer. Math. Soc. (1973), 181–193"
+    relationship: "background"
+    note: >-
+      Foundational source introducing the pair-correlation function F(α) and its sub-horizon
+      asymptotic F(α) = |α| + o(1) for |α| ≤ 1 under RH.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/syz51/hardgap-gonek-hejhal-barrier1"
+    relationship: "adapts"
+    note: >-
+      Canonical immutable v1.0.0 companion repository (commit
+      83a30cd0d74efda43055c8547fd69be4395392f6, archived at Zenodo Version DOI
+      10.5281/zenodo.24965522 / Concept DOI 10.5281/zenodo.24965521), containing the LaTeX
+      manuscript, 65-/218-digit FLINT/Arb and exact rational-LP verification suite, and all
+      32 sharded comparator-checked theorems plus 4 headline corollaries across 366 Lean files
+      (including Theorem 1.7, Proposition 3.2, and the block-phase spectral bridge Theorem
+      1.11). This Palomar repository prunes the 93 modules unused by the four pure-Mathlib
+      analytic theorems (dropping Foundations/LibOp, HardGapBarrier1/AdjointConservation,
+      bridge-realization modules, and sharded Statement/Solution wrappers), ports the minimal
+      273-module proof closure to Lean v4.36.0's module system under a clean root-level
+      Apache-2.0 layout (preserving all upstream Apache-2.0 attributions in NOTICE), and
+      exposes the four zero-custom-definition flagship theorems directly in Challenge.lean.
+
+status:
+  scope: >-
+    Formalized and verified by Comparator here: all four zero-custom-definition, pure-Mathlib
+    analytic flagship theorems in Challenge.lean: (1) golden-ratio weight-unitarity
+    (w'_λ(0⁺) = log(e⁻λ/(1 − e⁻λ)²) vanishing at λ_unit = 2 log φ, critical crossing
+    δ_crit = 1/√5, closed form C₂(2 log φ; δ_gap) = (log φ)/δ_gap, global inequality
+    e^{Au} w_{A + 2 log φ}(u) ≤ 1) together with sharp hard-gap continuous negative moments
+    I_{-k}(α, T₀) ≤ C_k min(log T₀, 1/α)^{k²} (all k > 0 and uniformly on k ∈ [1, 2]) and
+    sharp discrete Gonek–Hejhal moments J_{-k}(T₀) ≤ C_k T₀ (log T₀)^{(k − 1)²} (all k > 0)
+    under RH and δ_gap-hard-gap (Paper Theorem 1.8); (2) the geometry-free subharmonic-disk
+    adversarial-boundary inequality and uniform sub-polynomial boundary-energy cap down to
+    M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)) under RH and δ_gap-hard-gap (Paper Theorem
+    1.9(1,3)); (3) the RH-conditional formalization of Tao (2016, Corollary 1.5) logarithmic
+    two-point Chowla cancellation for μ together with the Haar-averaged (≥ 1/9) and
+    zero-exceptional-set pointwise (≥ 1/10 smooth, ≥ 1/20 unweighted) dyadic Möbius shell
+    energy floors under RH (Paper Theorem 1.10); and (4) the RH-only explicit sub-horizon
+    L¹([0, 1]) dyadic pair-correlation discrepancy ceiling ≤ 16.5 / log T₀ (Paper Theorem
+    1.5(1)). Not advertised in Challenge.lean here (retained in the immutable v1.0.0
+    companion repository syz51/hardgap-gonek-hejhal-barrier1): the companion paper's
+    block-phase spectral operator theory (Theorem 1.7 and Proposition 3.2), the unified
+    block-phase bridge contradiction (Theorem 1.11, which uses the model-realization
+    predicate UncorrelatedBlockPhaseRealizationWith), the auxiliary unfolded ceiling 18/log T₀
+    (Theorem 1.5(2–3)), the fixed-λ corollary Theorem 1.9(2) (implied by Theorem 1.9(3)),
+    the auxiliary Lemma 5.1 rational LP / Hölder exponents, and the 65-/218-digit FLINT/Arb
+    numerical cross-checks (including the Preissmann numerical comparison constant
+    9.850302... < 10.5 in Remark 1.6).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Automated mathematical research, analytic derivations, Lean 4 formalization,
+        Python/FLINT numerical cross-checking, isolated adversarial AI referee audits, and
+        automated CI kernel verification orchestrated by the human author using Gemini 4 Neon
+        via Antigravity.
+      cost:
+        wall_time: "multi-week research and formalization campaign (November–December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon machine, Google Colab High-RAM CPU, and GitHub Actions ubuntu-latest"
+      prompting_notes: >-
+        The human author conceived the research program, designed and engineered the
+        automated research and verification workflow, chose the publication scope, and
+        directed the AI agents. The agents performed the mathematical derivations,
+        documented literature checks (reviewed primary sources and live arXiv API queries on
+        8 December 2026 UTC; see sources[0].note), Lean 4 proofs, and isolated referee audits.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author holds sole authorship and responsibility for the release and its
+    formal-verification pipeline, and did not independently hand-verify every mathematical
+    proof step on paper. Mathematical soundness rests on end-to-end machine checking of
+    every advertised theorem directly from standard Mathlib definitions. Specifically,
+    Palomar's pinned mechanical verification checks Challenge.lean against Solution.lean
+    via sandboxed lake comparator using three independent kernels (Lean C++ kernel, Rust
+    nanoda_bin, and Rust con-ron --verified) under standard axioms only. Separately, this
+    repository's GitHub Actions workflow (.github/workflows/ci.yml) additionally runs Lean
+    con-leche (via sandboxed lake comparator / exported NDJSON on Challenge/Solution),
+    leanchecker, leanchecker-paranoid, and digama0/lean4lean --fresh Solution; see
+    review.notes for the exact verification scope and public CI record.
+
+fidelity:
+  divergences: >-
+    Zero mathematical weakenings of the four advertised theorems. Four transparent
+    Lean/Mathlib representational choices (all mathematically equivalent to the manuscript
+    statements):
+    (1) Nontrivial zeros and multiplicities via finsum: in Declarations 1 and 4, nontrivial
+    zeros in (T₀, 2 T₀] are written directly as {ρ : ℂ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧
+    ρ.re < 1 ∧ T₀ < ρ.im ∧ ρ.im ≤ 2 * T₀} with multiplicity (analyticOrderAt riemannZeta ρ).toNat
+    and summed via finsum (∑ᶠ), which agrees with finite summation because FormalMath.Zeta23
+    proves that the zero set in any bounded ordinate window is finite.
+    (2) Inline let-bindings for HardGap, E_gap, w_lambda, and Möbius shell energies: all
+    four theorems inline their definitions via let-bindings directly in Challenge.lean using
+    only canonical Mathlib primitives (zero custom definitions in comparator.json).
+    (3) Dropping the unused block-length parameter M in Declaration 4: in the companion
+    v1.0.0 repository, F_Y_dyad carried an unused M parameter for uniform family typing with
+    block-phase densities; Challenge.lean omits this unused parameter directly without
+    altering the mathematical statement.
+    (4) RH-conditional scope of Declaration 3(i): Tao (2016, Corollary 1.5) proved
+    logarithmic two-point Chowla cancellation unconditionally; Declaration 3(i) assumes
+    RiemannHypothesis so that the entire derivation is proved end-to-end from Mathlib without
+    external axioms, matching Theorem 1.10(1) of the companion preprint.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No external human peer review yet. Prior to this Palomar package, the companion
+    manuscript and full 32-theorem formalization (syz51/hardgap-gonek-hejhal-barrier1
+    v1.0.0, commit 83a30cd0d74efda43055c8547fd69be4395392f6) underwent isolated adversarial
+    AI Math Referee audits and passed its own repository GitHub Actions CI on Lean v4.36.0
+    (run https://github.com/syz51/hardgap-gonek-hejhal-barrier1/actions/runs/48028894654).
+    Every declaration in Challenge.lean uses zero custom definitions and only six canonical
+    Mathlib imports so a human mathematician can audit the statements directly against raw
+    Mathlib primitives. Verification scope for this Palomar repository:
+    (a) Palomar's pinned mechanical report documents sandboxed lake comparator acceptance
+    by the Lean C++ kernel together with successful replays by Rust nanoda_bin and Rust
+    con-ron (--verified) on Challenge.lean and Solution.lean;
+    (b) separately, this repository's GitHub Actions workflow (.github/workflows/ci.yml)
+    runs Lean con-leche (--verified on exported Solution.ndjson), leanchecker,
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the submitted commit;
+    those supplementary checkers are documented via this repository's public GitHub Actions
+    CI rather than by Palomar's pinned mechanical report.
+
+alignment:
+  namespace: "HardGapBarrier1.Headline"
+  statements:
+    - source: "Sun (2026), Theorem 1.8 (golden-ratio weight-unitarity and sharp hard-gap continuous & discrete Gonek–Hejhal negative moments)"
+      lean: "HardGapBarrier1.Headline.thm_hardgap_gonek_hejhal_moments"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves the exact right derivative w'_λ(0⁺) = log(e⁻λ/(1 − e⁻λ)²) vanishing at
+        λ_unit = 2 log φ, critical crossing δ_crit = 1/√5, closed-form
+        C₂(2 log φ; δ_gap) = (log φ)/δ_gap, and global weight-unitarity
+        e^{Au} w_{A + 2 log φ}(u) ≤ 1 on A ≥ 0, u ∈ (0, 1]; and deduces under RH and
+        uniform δ_gap ∈ (0, 1/2] simple-zero hard-gap on [T₀/2, 3 T₀] both the sharp
+        continuous shifted negative-moment bound I_{-k}(α, T₀) ≤ C_k min(log T₀, 1/α)^{k²}
+        (for all k > 0, and uniformly on k ∈ [1, 2], with T₀ ≥ exp(exp 2) + 1 and
+        c/log T₀ ≤ α ≤ 1/2) and the sharp discrete Gonek–Hejhal moment bound
+        J_{-k}(T₀) ≤ C_k T₀ (log T₀)^{(k − 1)²} for all k > 0 and T₀ ≥ T_J > exp(exp 2).
+    - source: "Sun (2026), Theorem 1.9(1,3) (geometry-free subharmonic-disk adversarial-boundary inequality and uniform sub-polynomial boundary-energy cap)"
+      lean: "HardGapBarrier1.Headline.thm_subharmonic_disk_adversarial_and_uniform_cap"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under RH and δ_gap ∈ (0, 1/2] simple-zero hard-gap on [T₀/2, 3 T₀], proves
+        (1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2} ≤ C_disk max(1/α², 2/(α Δ_M)) for every
+        Δ_M-separated finite set B ⊆ E_gap(δ_gap, T₀) (T₀ ≥ T_disk > exp(exp 1), Δ_M > 0,
+        1/log T₀ ≤ α ≤ 1/2), and proves the uniform boundary-energy cap
+        ∫_{1/log T₀}^{1/2} ((1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2})^{1/2} dα < ε for all
+        T₀ ≥ T_ε > exp(exp(exp 1)) and all (M/log T₀)-separated finite sets B ⊆ E_gap(δ_gap, T₀)
+        down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)).
+    - source: "Sun (2026), Theorem 1.10; adapting Tao (2016), Corollary 1.5 under RH"
+      lean: "HardGapBarrier1.Headline.thm_rh_log_chowla_and_mobius_shell_floor"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under RH alone, proves Tao's logarithmic two-point Chowla cancellation
+        |(1/log ω) ∑_{X/ω < n ≤ X} μ(n) μ(n + r)/n| ≤ ε for every fixed shift r ≥ 1
+        (formalized end-to-end from Mathlib under RH), and deduces for every c₀ ≥ 1 the
+        Haar-averaged smooth dyadic Möbius shell energy floor ≥ 1/9 over [X/ω, X] together
+        with a zero-exceptional-set scale T₀ ∈ [X/ω, X] achieving smooth shell energy ≥ 1/10
+        and unweighted shell energy ≥ 1/20.
+    - source: "Sun (2026), Theorem 1.5(1) (RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling)"
+      lean: "HardGapBarrier1.Headline.thm_rh_subhorizon_pair_correlation_l1"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under RH alone, proves that there exists T_RS2 > exp(exp 1) such that for all
+        T₀ ≥ T_RS2, the dyadic pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π
+        obeys ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+
+acknowledgements: >-
+  Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
+  (lake comparator, leanchecker, nanoda_bin, con-ron, con-leche), Mario Carneiro's
+  lean4lean, and minimal Apache-2.0 prerequisite analytic number theory modules ported from
+  Anthropic formal-math, OpenAI math, teorth/expdb, Google DeepMind formal-papers, and
+  AxiomMath/RiemannJensen (full attributions and pinned commits in NOTICE).

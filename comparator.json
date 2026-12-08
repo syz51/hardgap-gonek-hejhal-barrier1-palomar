@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HardGapBarrier1.Headline.thm_hardgap_gonek_hejhal_moments",
+    "HardGapBarrier1.Headline.thm_subharmonic_disk_adversarial_and_uniform_cap",
+    "HardGapBarrier1.Headline.thm_rh_log_chowla_and_mobius_shell_floor",
+    "HardGapBarrier1.Headline.thm_rh_subhorizon_pair_correlation_l1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
