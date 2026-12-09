@@ -57,11 +57,14 @@ the unconstrained minimizer `log((1 + δ_gap)/(1 - δ_gap))` crosses `2 log φ` 
 `C₂(2 log φ; δ_gap) = (log φ) / δ_gap`, and global weight-unitarity `e^{A u} w_{A + 2 log φ}(u) ≤ 1`
 holds for all `A ≥ 0` and `u ∈ (0, 1]`.
 (ii) Under `RiemannHypothesis` and uniform `δ_gap ∈ (0, 1/2]` simple-zero Hard-Gap on
-`[T₀ / 2, 3 * T₀]`, the continuous shifted negative moments obey
-`(1 / T₀) ∫_{T₀}^{2 T₀} ‖ζ(1/2 + α + i t)‖^{-2k} dt ≤ C_k min(log T₀, 1/α)^{k²}` for all `k > 0`
-(and with a single uniform constant `C_unif` across all `k ∈ [1, 2]`).
-(iii) Under the same hypotheses, for all `k > 0` and `T₀ ≥ T_J`, the discrete Gonek–Hejhal negative
-moments obey `∑_{T₀ < γ ≤ 2 T₀} ‖ζ'(ρ)‖^{-2k} ≤ C_k T₀ (log T₀)^{(k - 1)²}`. -/
+`[T₀ / 2, 3 * T₀]`, for every fixed shift cutoff `c > 0`, `T₀ ≥ exp(exp 2) + 1`, and
+`c / log T₀ ≤ α ≤ 1/2`, the continuous shifted negative moments obey the upper bound
+`(1 / T₀) ∫_{T₀}^{2 T₀} ‖ζ(1/2 + α + i t)‖^{-2k} dt ≤ C_{k,c,δ_gap} min(log T₀, 1/α)^{k²}` for
+all `k > 0` (where `C_{k,c,δ_gap} > 0` may depend on `k`, `c`, and `δ_gap`), and with a constant
+`C_unif(c, δ_gap) > 0` (depending on fixed `c > 0` and `δ_gap`) that is uniform across `k ∈ [1, 2]`.
+(iii) Under the same hypotheses, for all `k > 0` and `T₀ ≥ T_J > exp(exp 2)`, the discrete negative
+moments obey the upper bound `∑_{T₀ < γ ≤ 2 T₀} ‖ζ'(ρ)‖^{-2k} ≤ C_{k,δ_gap} T₀ (log T₀)^{(k - 1)²}`
+at the conjectured Gonek–Hejhal exponent (where `C_{k,δ_gap} > 0` may depend on `k` and `δ_gap`). -/
 theorem thm_hardgap_gonek_hejhal_moments :
     let w_lambda : ℝ → ℝ → ℝ := fun lam u =>
       u * Real.exp (-(lam * u)) *

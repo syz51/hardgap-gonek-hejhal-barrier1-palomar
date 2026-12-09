@@ -16,19 +16,26 @@ project:
     closed-form slope C₂(2 log φ; δ_gap) = (log φ)/δ_gap and global weight-unitarity
     e^{Au} w_{A + 2 log φ}(u) ≤ 1 for all A ≥ 0 and u ∈ (0, 1], and deduces under the
     Riemann Hypothesis (RH) and a uniform simple-zero δ_gap-hard-gap spacing lower bound on
-    [T₀/2, 3 T₀] (for any fixed δ_gap ∈ (0, 1/2]) the sharp continuous shifted negative-moment
-    bound (1/T₀) ∫_{T₀}^{2 T₀} |ζ(1/2 + α + it)|^{-2k} dt ≤ C_k min(log T₀, 1/α)^{k²} for all
-    k > 0 (for T₀ ≥ exp(exp 2) + 1 and c/log T₀ ≤ α ≤ 1/2, and with a uniform constant C_unif
-    over k ∈ [1, 2]) together with the sharp discrete Gonek–Hejhal moment bound
-    ∑_{T₀ < γ ≤ 2 T₀} |ζ'(ρ)|^{-2k} ≤ C_k T₀ (log T₀)^{(k − 1)²} for all k > 0 and T₀ ≥ T_J;
+    [T₀/2, 3 T₀] (for any fixed δ_gap ∈ (0, 1/2] and any fixed shift cutoff c > 0) the
+    continuous shifted negative-moment upper bound
+    (1/T₀) ∫_{T₀}^{2 T₀} |ζ(1/2 + α + it)|^{-2k} dt ≤ C_{k,c,δ_gap} min(log T₀, 1/α)^{k²} for
+    all k > 0, T₀ ≥ exp(exp 2) + 1, and c/log T₀ ≤ α ≤ 1/2 (where C_{k,c,δ_gap} > 0 may depend
+    on k, c, and δ_gap), as well as the same upper bound with a constant C_unif(c, δ_gap) > 0
+    that may depend on fixed c > 0 and δ_gap ∈ (0, 1/2] and is uniform in k ∈ [1, 2], together
+    with the discrete negative-moment upper bound
+    ∑_{T₀ < γ ≤ 2 T₀} |ζ'(ρ)|^{-2k} ≤ C_{k,δ_gap} T₀ (log T₀)^{(k − 1)²} at the conjectured
+    Gonek–Hejhal exponent for all k > 0 and T₀ ≥ T_J > exp(exp 2) (where C_{k,δ_gap} > 0 may
+    depend on k and δ_gap);
     (2) Geometry-free subharmonic-disk adversarial-boundary inequality and uniform
-    sub-polynomial cap (Paper Theorem 1.9): under RH and δ_gap-hard-gap on [T₀/2, 3 T₀],
-    proves (1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2} ≤ C_disk max(1/α², 2/(α Δ_M)) for every
+    sub-polynomial cap (Paper Theorem 1.9): under RH and δ_gap-hard-gap on [T₀/2, 3 T₀] (for
+    fixed δ_gap ∈ (0, 1/2]), proves
+    (1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2} ≤ C_disk max(1/α², 2/(α Δ_M)) for every
     Δ_M-separated finite set B in the quarter-gap safe set E_gap(δ_gap, T₀) ⊆ [T₀, 2 T₀]
-    (T₀ ≥ T_disk, Δ_M > 0, 1/log T₀ ≤ α ≤ 1/2), and proves that the integrated boundary energy
+    (T₀ ≥ T_disk, Δ_M > 0, 1/log T₀ ≤ α ≤ 1/2, with C_disk, T_disk depending on δ_gap), and
+    proves that the integrated boundary energy
     ∫_{1/log T₀}^{1/2} ((1/T₀) ∑_{t ∈ B} |ζ(1/2 + α + it)|^{-2})^{1/2} dα is strictly below ε
-    for all T₀ ≥ T_ε and all (M/log T₀)-separated finite sets B ⊆ E_gap(δ_gap, T₀) uniformly
-    down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀));
+    for all T₀ ≥ T_ε (depending on δ_gap, ε) and all (M/log T₀)-separated finite sets
+    B ⊆ E_gap(δ_gap, T₀) uniformly down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀));
     (3) RH-only logarithmic two-point Chowla cancellation and zero-exceptional-set Möbius
     shell energy floor (Paper Theorem 1.10): under RH alone, formalizes Tao's (2016,
     Corollary 1.5) logarithmic two-point Möbius correlation cancellation
@@ -39,10 +46,14 @@ project:
     least 1/9, yielding a scale T₀ ∈ [X/ω, X] with smooth shell energy ≥ 1/10 and unweighted
     shell energy (1/T₀) ∫_{T₀}^{2 T₀} |∑_{X₁ < n ≤ 2 X₁} μ(n) n^{-1/2 - it}|² dt ≥ 1/20
     (where X₁ = c₀ T₀ / (2π)); and
-    (4) RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling
-    (Paper Theorem 1.5(1)): proves under RH alone that there exists a threshold
-    T_RS2 > exp(exp 1) such that for all T₀ ≥ T_RS2, the dyadic pair-correlation density
-    F_{Y,dyad}(T₀, α) at X = T₀/π satisfies ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+    (4) RH-only explicit sub-horizon L¹([0, 1]) spike-subtracted dyadic pair-correlation
+    discrepancy ceiling (Paper Theorem 1.5(1)): proves under RH alone that there exists a
+    threshold T_RS2 > exp(exp 1) such that for all T₀ ≥ T_RS2, the spike-subtracted dyadic
+    pair-correlation density F_{Y,dyad}(T₀, α) at X = T₀/π — defined as the dyadic
+    pair-correlation density
+    (2π / (T₀ log X)) ∑_{T₀ < γ₁, γ₂ ≤ 2 T₀} m₁ m₂ cos((γ₁ − γ₂) log(X^α)) · 4 / (4 + (γ₁ − γ₂)²)
+    after subtracting the archimedean term X^{-2α} log X — satisfies
+    ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
     This repository packages the Lean v4.36.0 module-system formalization of these four
     pure-Mathlib flagship theorems from the companion Zenodo preprint
     (Concept DOI: doi:10.5281/zenodo.24965521, Version DOI: doi:10.5281/zenodo.24965522;
@@ -88,19 +99,24 @@ sources:
       bounds on negative moments under RH without a uniform hard-gap hypothesis (Bui–Florea–
       Milinovich 2024 and Bui–Florea–Heycock 2026) restrict the range of k or incur larger
       exponents because of potential close zero pairs (consistent with the Hughes–Keating–
-      O'Connell k = 3/2 phase transition); Declaration 1 assumes the stronger uniform
-      simple-zero δ_gap-hard-gap hypothesis (conjecturally false for true GUE zeros, satisfied
-      by Alternative-Hypothesis-type spacing models) together with the golden-ratio
-      weight-unitarity threshold λ_unit = 2 log φ to establish the conjectured Gonek–Hejhal
-      orders for all k > 0. Declaration 3(i) is a self-contained RH-conditional Lean
+      O'Connell k = 3/2 phase transition); Declaration 1 assumes RH and the stronger uniform
+      simple-zero δ_gap-hard-gap spacing hypothesis (conjecturally false for true GUE zeros,
+      satisfied by Alternative-Hypothesis-type spacing models) together with the golden-ratio
+      weight-unitarity threshold λ_unit = 2 log φ to prove the continuous shifted
+      negative-moment upper bound (for fixed c > 0 and δ_gap ∈ (0, 1/2], with constants
+      depending on c and δ_gap, uniform in k ∈ [1, 2]) and the discrete negative-moment upper
+      bound at the conjectured Gonek–Hejhal exponent (log T₀)^{(k − 1)²} for all k > 0.
+      Declaration 3(i) is a self-contained RH-conditional Lean
       formalization of Tao (2016, Corollary 1.5), which Tao proved unconditionally; Declaration
       3(ii) deduces a dyadic Möbius shell energy floor (Haar average ≥ 1/9, pointwise
       ≥ 1/10 smooth and ≥ 1/20 unweighted) on all sufficiently large logarithmic windows
       [X/ω, X] (with ω ≥ ω₀(c₀) ≥ 4 and X ≥ X₀(c₀, ω) ≥ 16 for each fixed c₀ ≥ 1) via exact
       Haar factorization. Declaration 4 gives an explicit RH-conditional O(1/log T₀) L¹([0, 1])
       ceiling (constant 16.5 using the formalized Montgomery–Vaughan diagonal constant 13, for
-      all T₀ above an existential threshold T_RS2 > exp(exp 1)) for the dyadic pair-correlation
-      density studied unconditionally in Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2024). No prior
+      all T₀ above an existential threshold T_RS2 > exp(exp 1)) for the spike-subtracted dyadic
+      pair-correlation density F_{Y,dyad}(T₀, α) (the dyadic pair-correlation density at
+      X = T₀/π after subtracting the archimedean term X^{-2α} log X), in the dyadic setting
+      studied unconditionally in Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh (2024). No prior
       published work in these searches contained the golden-ratio weight-unitarity identity
       e^{Au} w_{A + 2 log φ}(u) ≤ 1, the geometry-free subharmonic-disk uniform boundary-energy
       cap down to M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)), or the explicit Haar-factorized
@@ -170,7 +186,8 @@ sources:
       Background source formulating the dyadic pair-correlation function and proving an
       unconditional Montgomery pair-correlation asymptotic without RH. Declaration 4 proves
       an explicit RH-conditional L¹([0, 1]) discrepancy ceiling ≤ 16.5 / log T₀ for the
-      dyadic pair-correlation density.
+      spike-subtracted dyadic pair-correlation density F_{Y,dyad}(T₀, α) (the dyadic
+      pair-correlation density at X = T₀/π after subtracting the archimedean term X^{-2α} log X).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Bounding ζ(s) in the critical strip"
@@ -261,10 +278,14 @@ status:
     analytic flagship theorems in Challenge.lean: (1) golden-ratio weight-unitarity
     (w'_λ(0⁺) = log(e⁻λ/(1 − e⁻λ)²) vanishing at λ_unit = 2 log φ, critical crossing
     δ_crit = 1/√5, closed form C₂(2 log φ; δ_gap) = (log φ)/δ_gap, global inequality
-    e^{Au} w_{A + 2 log φ}(u) ≤ 1) together with sharp hard-gap continuous negative moments
-    I_{-k}(α, T₀) ≤ C_k min(log T₀, 1/α)^{k²} (all k > 0 and uniformly on k ∈ [1, 2]) and
-    sharp discrete Gonek–Hejhal moments J_{-k}(T₀) ≤ C_k T₀ (log T₀)^{(k − 1)²} (all k > 0)
-    under RH and δ_gap-hard-gap (Paper Theorem 1.8); (2) the geometry-free subharmonic-disk
+    e^{Au} w_{A + 2 log φ}(u) ≤ 1) together with hard-gap continuous shifted negative-moment
+    upper bounds I_{-k}(α, T₀) ≤ C_{k,c,δ_gap} min(log T₀, 1/α)^{k²} for fixed δ_gap ∈ (0, 1/2],
+    fixed c > 0, T₀ ≥ exp(exp 2) + 1, and c/log T₀ ≤ α ≤ 1/2 (for all k > 0, and with a constant
+    C_unif(c, δ_gap) uniform in k ∈ [1, 2] once c > 0 and δ_gap are fixed; both continuous-bound
+    constants may depend on c and δ_gap) and discrete negative-moment upper bounds
+    J_{-k}(T₀) ≤ C_{k,δ_gap} T₀ (log T₀)^{(k − 1)²} at the conjectured Gonek–Hejhal exponent
+    (for all k > 0 and T₀ ≥ T_J > exp(exp 2)) under RH and δ_gap-hard-gap (Paper Theorem 1.8);
+    (2) the geometry-free subharmonic-disk
     adversarial-boundary inequality and uniform sub-polynomial boundary-energy cap down to
     M ≥ (log T₀) exp(4 √(log₂ T₀ log₃ T₀)) under RH and δ_gap-hard-gap (Paper Theorem
     1.9(1,3)); (3) the RH-conditional formalization of Tao (2016, Corollary 1.5) logarithmic
@@ -272,9 +293,10 @@ status:
     pointwise (≥ 1/10 smooth, ≥ 1/20 unweighted) dyadic Möbius shell energy floors on all
     sufficiently large logarithmic windows [X/ω, X] (for each fixed c₀ ≥ 1, with
     ω ≥ ω₀(c₀) ≥ 4 and X ≥ X₀(c₀, ω) ≥ 16) under RH (Paper Theorem 1.10); and (4) the
-    RH-only explicit sub-horizon L¹([0, 1]) dyadic pair-correlation discrepancy ceiling
-    ≤ 16.5 / log T₀ for all T₀ above an existential threshold T_RS2 > exp(exp 1) (Paper
-    Theorem 1.5(1)). Not advertised in Challenge.lean here (retained in the immutable v1.0.0
+    RH-only explicit sub-horizon L¹([0, 1]) discrepancy ceiling
+    ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀ for all T₀ above an existential threshold
+    T_RS2 > exp(exp 1), where F_{Y,dyad}(T₀, α) is the dyadic pair-correlation density at
+    X = T₀/π after subtracting the archimedean term X^{-2α} log X (Paper Theorem 1.5(1)). Not advertised in Challenge.lean here (retained in the immutable v1.0.0
     companion repository syz51/hardgap-gonek-hejhal-barrier1): the companion paper's
     block-phase spectral operator theory (Theorem 1.7 and Proposition 3.2), the unified
     block-phase bridge contradiction (Theorem 1.11, which uses the model-realization
@@ -362,11 +384,11 @@ review:
     (b) separately, this repository's GitHub Actions workflow (.github/workflows/ci.yml)
     runs Lean con-leche (--verified on exported Solution.ndjson), leanchecker,
     leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the submitted commit.
-    On commit 3f812c204252de95302972c94601602a50639ae2 — whose Lean theorem statements,
+    On commit 3ee632791d9724e851f92072cbf2888b04aef64d — whose Lean theorem statements,
     proofs, comparator.json, lakefile.toml, and lake-manifest.json are identical to the
     current docstring/metadata revision — all four CI jobs (including con-leche and
     lean4lean) passed with zero warnings and zero annotations in GitHub Actions run
-    https://github.com/syz51/hardgap-gonek-hejhal-barrier1-palomar/actions/runs/48098977896.
+    https://github.com/syz51/hardgap-gonek-hejhal-barrier1-palomar/actions/runs/48162319779.
     The current revision edits only docstrings in Challenge.lean plus formalization.yaml
     and README.md and re-runs .github/workflows/ci.yml on GitHub Actions; those
     supplementary checkers are documented via this repository's public GitHub Actions CI
@@ -384,11 +406,13 @@ alignment:
         λ_unit = 2 log φ, critical crossing δ_crit = 1/√5, closed-form
         C₂(2 log φ; δ_gap) = (log φ)/δ_gap, and global weight-unitarity
         e^{Au} w_{A + 2 log φ}(u) ≤ 1 on A ≥ 0, u ∈ (0, 1]; and deduces under RH and
-        uniform δ_gap ∈ (0, 1/2] simple-zero hard-gap on [T₀/2, 3 T₀] both the sharp
-        continuous shifted negative-moment bound I_{-k}(α, T₀) ≤ C_k min(log T₀, 1/α)^{k²}
-        (for all k > 0, and uniformly on k ∈ [1, 2], with T₀ ≥ exp(exp 2) + 1 and
-        c/log T₀ ≤ α ≤ 1/2) and the sharp discrete Gonek–Hejhal moment bound
-        J_{-k}(T₀) ≤ C_k T₀ (log T₀)^{(k − 1)²} for all k > 0 and T₀ ≥ T_J > exp(exp 2).
+        uniform δ_gap ∈ (0, 1/2] simple-zero hard-gap on [T₀/2, 3 T₀] both the continuous
+        shifted negative-moment upper bound I_{-k}(α, T₀) ≤ C_{k,c,δ_gap} min(log T₀, 1/α)^{k²}
+        for every fixed shift cutoff c > 0, T₀ ≥ exp(exp 2) + 1, and c/log T₀ ≤ α ≤ 1/2 (for
+        all k > 0, and with a constant C_unif(c, δ_gap) uniform in k ∈ [1, 2] once c > 0 and
+        δ_gap are fixed; both continuous-bound constants may depend on c and δ_gap) and the
+        discrete negative-moment upper bound J_{-k}(T₀) ≤ C_{k,δ_gap} T₀ (log T₀)^{(k − 1)²}
+        at the conjectured Gonek–Hejhal exponent for all k > 0 and T₀ ≥ T_J > exp(exp 2).
     - source: "Sun (2026), Theorem 1.9(1,3) (geometry-free subharmonic-disk adversarial-boundary inequality and uniform sub-polynomial boundary-energy cap)"
       lean: "HardGapBarrier1.Headline.thm_subharmonic_disk_adversarial_and_uniform_cap"
       module: "Solution"
@@ -421,8 +445,10 @@ alignment:
       note: >-
         Under RH alone, proves that there exists a threshold T_RS2 > exp(exp 1) (verifying
         existence without asserting an explicit numeric formula for T_RS2 in the statement)
-        such that for all T₀ ≥ T_RS2, the dyadic pair-correlation density F_{Y,dyad}(T₀, α)
-        at X = T₀/π obeys ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
+        such that for all T₀ ≥ T_RS2, the spike-subtracted dyadic pair-correlation density
+        F_{Y,dyad}(T₀, α) — defined as the dyadic pair-correlation density at X = T₀/π after
+        subtracting the archimedean term X^{-2α} log X — obeys
+        ∫₀¹ |F_{Y,dyad}(T₀, α) − α| dα ≤ 16.5 / log T₀.
 
 acknowledgements: >-
   Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
