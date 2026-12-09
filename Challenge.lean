@@ -52,7 +52,9 @@ namespace HardGapBarrier1.Headline
 
 /-- **Theorem 1 (Golden-Ratio Weight-Unitarity and Sharp Hard-Gap Continuous & Discrete Gonek–Hejhal Negative Moments — Paper Theorem 1.8):**
 For the Carneiro–Chandee shifted prime-sum weight `w_λ(u)` on `u ∈ (0, 1]`:
-(i) The right derivative `w'_λ(0^+) = log(e^{-λ} / (1 - e^{-λ})²)` vanishes at `λ_unit = 2 log φ`,
+(i) For every `λ > 0`, the right-hand difference-quotient limit
+`lim_{u → 0⁺} (w_λ(u) - 1) / u = log(e^{-λ} / (1 - e^{-λ})²)` (equivalently, the right derivative
+at `0` of the continuous extension setting `w_λ(0) = 1`) vanishes at `λ_unit = 2 log φ`,
 the unconstrained minimizer `log((1 + δ_gap)/(1 - δ_gap))` crosses `2 log φ` iff `δ_gap = 1 / √5`,
 `C₂(2 log φ; δ_gap) = (log φ) / δ_gap`, and global weight-unitarity `e^{A u} w_{A + 2 log φ}(u) ≤ 1`
 holds for all `A ≥ 0` and `u ∈ (0, 1]`.

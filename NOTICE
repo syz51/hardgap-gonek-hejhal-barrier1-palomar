@@ -30,6 +30,12 @@ headers and SPDX-License-Identifier lines:
    Relocated minimal transitive subset under `PaperLib/NumberTheory/SmoothNumbers/`.
 
 5. `AxiomMath/RiemannJensen` (https://github.com/AxiomMath/RiemannJensen)
-   Commit: `99f4e82d63ea`
+   Commit: `99f4e82d63ea2decb9a671d7e49595b7f79dcee6`
    Licensed under Apache-2.0.
    Relocated minimal transitive file `FormalMath/RiemannJensen/Analysis/ZetaBounds.lean`.
+
+6. `AlexKontorovich/PrimeNumberTheoremAnd` (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)
+   Commit: `6a380f0c4658c04a420a9eb00b1ed62a1e3fde01` (tag `v4.32.2`)
+   Copyright the PrimeNumberTheoremAnd contributors. Licensed under Apache-2.0.
+   Included via the sorry-free subset ported in `anthropics/formal-math` under
+   `FormalMath/Zeta23/FromPNTPlus/`.
